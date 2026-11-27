@@ -592,6 +592,8 @@
         <div class="cap"><div class="k">Reel Fabbrica</div><div class="d">Montaggio pronto per Instagram e Stories</div></div>
       </div>
     </div>
+    <p class="lede gap-top">Una selezione dall'archivio: il laboratorio, gli artigiani, i materiali e le lavorazioni.</p>
+    <div class="masonry" id="masonryFactory"></div>
   </section>
 
   <section class="page" id="fiera">
@@ -717,6 +719,46 @@
     ["photos/viandante-calice-versato.jpg", "Il calice appena versato"]
   ];
 
+  const photosFactory = [
+    ["photos/factory/factory-1.jpg", "Taglio di precisione in laboratorio"],
+    ["photos/factory/factory-2.jpg", "Un artigiano alla pressa"],
+    ["photos/factory/factory-3.jpg", "Applicazione del materiale"],
+    ["photos/factory/factory-4.jpg", "Cucitura a mano, dettaglio"],
+    ["photos/factory/factory-5.jpg", "Al lavoro sulla macchina da cucire"],
+    ["photos/factory/factory-6.jpg", "Ritratto al banco da cucito"],
+    ["photos/factory/factory-7.jpg", "Il laboratorio, vista d'insieme"],
+    ["photos/factory/factory-8.jpg", "Piega della pelle, dettaglio"],
+    ["photos/factory/factory-9.jpg", "Alla pressa manuale"],
+    ["photos/factory/factory-10.jpg", "Taglio su misura"],
+    ["photos/factory/factory-11.jpg", "Gli scaffali dei materiali colorati"],
+    ["photos/factory/factory-12.jpg", "Un momento di verifica degli ordini"],
+    ["photos/factory/factory-13.jpg", "Ritratto al banco di lavoro"],
+    ["photos/factory/factory-14.jpg", "Alla macchina da taglio"],
+    ["photos/factory/factory-15.jpg", "Divisa ArtMenu Factory, al lavoro"],
+    ["photos/factory/factory-16.jpg", "I portamenu pronti, in attesa"],
+    ["photos/factory/factory-17.jpg", "Rifinitura della cornice"],
+    ["photos/factory/factory-18.jpg", "Applicazione del nastro di rifinitura"],
+    ["photos/factory/factory-19.jpg", "Dettaglio della lavorazione della cornice"],
+    ["photos/factory/factory-20.jpg", "Pressatura della pelle rossa"],
+    ["photos/factory/factory-21.jpg", "Alla macchina da taglio industriale"],
+    ["photos/factory/factory-22.jpg", "Il portamenu appena pressato"],
+    ["photos/factory/factory-23.jpg", "Tra gli scaffali dei materiali"],
+    ["photos/factory/factory-24.jpg", "Al banco di controllo qualità"],
+    ["photos/factory/factory-25.jpg", "La stampante di grande formato al lavoro"],
+    ["photos/factory/factory-26.jpg", "Dettaglio della testina di stampa"],
+    ["photos/factory/factory-27.jpg", "Una stampa personalizzata in lavorazione"],
+    ["photos/factory/factory-28.jpg", "La tavola colore, verifica delle tinte"],
+    ["photos/factory/factory-29.jpg", "Il laboratorio visto dall'alto"],
+    ["photos/factory/factory-30.jpg", "Lavorazione ai banchi da lavoro"],
+    ["photos/factory/factory-31.jpg", "Un altro scorcio del laboratorio"],
+    ["photos/factory/factory-32.jpg", "Misurazione di precisione sulla pelle"],
+    ["photos/factory/factory-33.jpg", "Taglio alla macchina a nastro"],
+    ["photos/factory/factory-34.jpg", "Lavorazione manuale della pelle marrone"],
+    ["photos/factory/factory-35.jpg", "Piegatura della copertina blu"],
+    ["photos/factory/factory-36.jpg", "I rivetti pronti per il fissaggio"],
+    ["photos/factory/factory-37.jpg", "Dettaglio dei rivetti sulla copertina blu"]
+  ];
+
   function fillMasonry(el, set){
     set.forEach((p, i) => {
       const fig = document.createElement("figure");
@@ -728,10 +770,12 @@
   const masonryAmmodo = document.getElementById("masonryAmmodo");
   const masonryFiera = document.getElementById("masonryFiera");
   const masonryViandante = document.getElementById("masonryViandante");
+  const masonryFactory = document.getElementById("masonryFactory");
   fillMasonry(masonry, photos);
   fillMasonry(masonryAmmodo, photosAmmodo);
   fillMasonry(masonryFiera, photosFiera);
   fillMasonry(masonryViandante, photosViandante);
+  fillMasonry(masonryFactory, photosFactory);
 
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
@@ -763,6 +807,10 @@
   masonryViandante.addEventListener("click", (e) => {
     const img = e.target.closest("img");
     if(img) openLb(photosViandante, Number(img.dataset.i));
+  });
+  masonryFactory.addEventListener("click", (e) => {
+    const img = e.target.closest("img");
+    if(img) openLb(photosFactory, Number(img.dataset.i));
   });
   document.getElementById("lbClose").addEventListener("click", closeLb);
   document.getElementById("lbPrev").addEventListener("click", () => step(-1));
